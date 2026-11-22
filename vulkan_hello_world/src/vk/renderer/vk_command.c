@@ -193,9 +193,20 @@ void record_command_buffer(App* app, uint32_t imageIndex, uint32_t frameIndex)
     VkDeviceSize offsets[] = {0};
     vkCmdBindVertexBuffers(cmd, 0, 1, instanceBuffers, offsets);
 
-    vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS,
-                            app->renderer.pipeline.layout, 0, 1,
-                            &app->renderer.descriptors.sets[frameIndex], 0, NULL);
+    vkCmdPushDescriptorSet(
+        cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, app->renderer.pipeline.layout, 0, 1,
+        &(VkWriteDescriptorSet){
+            .sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET,
+            .dstBinding = 1,
+            .descriptorCount = 1,
+            .descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
+            .pImageInfo =
+                &(VkDescriptorImageInfo){
+                    .sampler = app->renderer.texture.sampler,
+                    .imageView = app->renderer.texture.image.view,
+                    .imageLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+                },
+        });
 
     MAP_FOR_EACH(app->world.chunks, entry)
     {

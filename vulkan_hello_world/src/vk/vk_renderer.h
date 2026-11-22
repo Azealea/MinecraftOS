@@ -62,12 +62,6 @@ typedef struct Renderer
 
     struct
     {
-        VkDescriptorPool pool;
-        VkDescriptorSet* sets; // [maxFramesInFlight]
-    } descriptors;
-
-    struct
-    {
         GpuImage image;
         VkSampler sampler;
     } texture;

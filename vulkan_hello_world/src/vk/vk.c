@@ -22,8 +22,6 @@ void init_vk(App* app)
     create_texture_stuff(app);
 
     create_vertex_buffer(app);
-    create_descriptor_pool(app);
-    create_descriptor_sets(app);
     allocate_command_buffer(app);
     create_sync_objects(app);
 }
@@ -35,7 +33,6 @@ void clean_vk(App* app)
     destroy_depth_resources(app);
     destroy_swapchain(app);
     destroy_graphics_pipeline(app);
-    destroy_descriptor_pool(app);
     destroy_texture_stuff(app);
     destroy_descriptor_set_layout(app);
     destroy_vertex_buffer(app);

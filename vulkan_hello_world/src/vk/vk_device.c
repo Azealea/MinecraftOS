@@ -22,11 +22,17 @@ void select_physical_device(App* app)
 
     VkPhysicalDeviceProperties props;
     vkGetPhysicalDeviceProperties(app->renderer.context.physicalDevice, &props);
-    ASSERT(props.apiVersion >= VK_API_VERSION_1_3, "device doesn't support vulkan 1.3");
+    ASSERT(props.apiVersion >= VK_API_VERSION_1_4, "device doesn't support vulkan 1.4");
+
+    VkPhysicalDeviceVulkan14Features features14 = {
+        .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_4_FEATURES,
+    };
 
     VkPhysicalDeviceVulkan13Features features13 = {
         .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES,
+        .pNext = &features14,
     };
+
     vkGetPhysicalDeviceFeatures2(
         app->renderer.context.physicalDevice,
         &(VkPhysicalDeviceFeatures2){
@@ -36,6 +42,7 @@ void select_physical_device(App* app)
 
     ASSERT(features13.dynamicRendering, "no dynamic rendering support!");
     ASSERT(features13.synchronization2, "no synchronization2 support!");
+    ASSERT(features14.pushDescriptor, "no push descriptor support!");
 }
 
 void select_queue_family(App* app)
@@ -97,10 +104,15 @@ void create_device(App* app)
                 .pNext =
                     &(VkPhysicalDeviceVulkan13Features){
                         .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES,
+                        .pNext =
+                            &(VkPhysicalDeviceVulkan14Features){
+                                .sType =
+                                    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_4_FEATURES,
+                                .pushDescriptor = VK_TRUE,
+                            },
                         .dynamicRendering = VK_TRUE,
                         .synchronization2 = VK_TRUE,
                     },
-
             },
             app->renderer.allocator, &app->renderer.context.device),
         "Couldn't create device and queues");

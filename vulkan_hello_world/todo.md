@@ -35,3 +35,6 @@
 
 # CLEAN UP
 - [ ] without ubos, need only one descriptor set instead of one per frame
+- [ ] maybe : reinvistigate maintenance5 to get rid of a for loop to destruct the shader modules
+- [ ] vk_device, 'check the feature is present in device' and 'creating device' is pretty much the same code -> factor out ?
+- [ ] check for maybe push descriptor replacement with descriptor heap
