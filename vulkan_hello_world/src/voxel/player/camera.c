@@ -2,28 +2,37 @@
 
 static VEC3(f32) worldup = {0.0f, 0.0f, 1.0f};
 
-void update_camera_pos(Camera* camera, const Input* input)
+VEC3(f32) camera_move_delta(const Camera* camera, const Input* input)
 {
+    VEC3(f32) delta = {0};
     if (input->meta)
-        return;
+        return delta;
 
-    float movescale = 0.02f;
+    float movescale = 0.04f;
 
     if (input_key_held(input, KEY_LEFT_CONTROL))
         movescale *= 10.0f;
 
     if (input_key_held(input, KEY_W))
-        camera->pos = VEC3_ADD(camera->pos, VEC3_SCALE(camera->basis.front, movescale));
+        delta = VEC3_ADD(delta, VEC3_SCALE(camera->basis.front, movescale));
     if (input_key_held(input, KEY_S))
-        camera->pos = VEC3_ADD(camera->pos, VEC3_SCALE(camera->basis.front, -movescale));
+        delta = VEC3_ADD(delta, VEC3_SCALE(camera->basis.front, -movescale));
     if (input_key_held(input, KEY_A))
-        camera->pos = VEC3_ADD(camera->pos, VEC3_SCALE(camera->basis.right, -movescale));
+        delta = VEC3_ADD(delta, VEC3_SCALE(camera->basis.right, -movescale));
     if (input_key_held(input, KEY_D))
-        camera->pos = VEC3_ADD(camera->pos, VEC3_SCALE(camera->basis.right, movescale));
+        delta = VEC3_ADD(delta, VEC3_SCALE(camera->basis.right, movescale));
     if (input_key_held(input, KEY_SPACE))
-        camera->pos = VEC3_ADD(camera->pos, VEC3_SCALE(worldup, movescale));
+        delta = VEC3_ADD(delta, VEC3_SCALE(worldup, movescale));
     if (input_key_held(input, KEY_LEFT_SHIFT))
-        camera->pos = VEC3_ADD(camera->pos, VEC3_SCALE(worldup, -movescale));
+        delta = VEC3_ADD(delta, VEC3_SCALE(worldup, -movescale));
+
+    return delta;
+}
+
+void camera_update_look(Camera* camera, const Input* input)
+{
+    if (input->meta)
+        return;
 
     if (camera->firstMouse)
     {

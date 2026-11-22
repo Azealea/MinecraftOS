@@ -10,6 +10,34 @@ Player player_init(VEC3(i32) pos)
     return (Player){.cam = camera_init(pos)};
 }
 
+static void switch_game_mode(Player* p)
+{
+    [[maybe_unused]] static const char* gameModeNames[GAMEMODE_COUNT] = {
+        [GAMEMODE_NOCLIP] = "noclip",
+        [GAMEMODE_CLIP] = "clip",
+    };
+    p->mode = (p->mode + 1) % GAMEMODE_COUNT;
+    INFO("game mode is now: %s", gameModeNames[p->mode]);
+}
+
+static void move_player(App* app)
+{
+    Player* p = &app->player;
+    VEC3(f32) delta = camera_move_delta(&p->cam, &app->inputState);
+
+    switch (p->mode)
+    {
+    case GAMEMODE_NOCLIP:
+        p->cam.pos = VEC3_ADD(p->cam.pos, delta);
+        break;
+    case GAMEMODE_CLIP: // TODO
+        p->cam.pos = VEC3_ADD(p->cam.pos, delta);
+        break;
+    case GAMEMODE_COUNT:
+        break;
+    }
+}
+
 static void break_on_hit(App* app, RaycastHit hit)
 {
     world_set_block(&app->world, hit.block, (Block){.type = BLK_AIR}, &app->mesher.dirty);
@@ -38,9 +66,8 @@ static enum BlockOrientation rotation_from_camera(const Camera* cam)
         roll = VEC3_SCALE(roll, -1);
     enum Direction roll_id = direction_nearest(roll);
 
-    return (enum BlockOrientation)((facing == Z_MINUS ? BLKORIENT_DOWN_X_PLUS
-                                                  : BLKORIENT_UP_X_PLUS)
-                              + roll_id);
+    return (enum BlockOrientation)(
+        (facing == Z_MINUS ? BLKORIENT_DOWN_X_PLUS : BLKORIENT_UP_X_PLUS) + roll_id);
 }
 
 static void interact_on_hit(App* app, RaycastHit hit)
@@ -52,10 +79,14 @@ static void interact_on_hit(App* app, RaycastHit hit)
 void player_consume_input(App* app)
 {
     Player* p = &app->player;
-    update_camera_pos(&p->cam, &app->inputState);
+    move_player(app);
+    camera_update_look(&p->cam, &app->inputState);
 
     if (app->inputState.meta)
         return;
+
+    if (input_key_pressed(&app->inputState, KEY_G))
+        switch_game_mode(p);
 
     struct pair_key_block
     {

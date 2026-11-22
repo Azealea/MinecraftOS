@@ -25,5 +25,6 @@ typedef struct Camera
 
 Camera camera_init(VEC3(i32) pos);
 
-void update_camera_pos(Camera* camera, const Input* input);
+VEC3(f32) camera_move_delta(const Camera* camera, const Input* input);
+void camera_update_look(Camera* camera, const Input* input);
 void camera_view_proj(const Camera* cam, const VEC3(u32)* extent, mat4 dest);

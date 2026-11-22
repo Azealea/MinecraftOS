@@ -20,6 +20,7 @@ typedef enum
     KEY_LEFT_SHIFT,
     KEY_LEFT_CONTROL,
     KEY_TAB,
+    KEY_G,
     KEY_COUNT
 } InputKey;
 

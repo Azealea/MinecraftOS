@@ -24,6 +24,7 @@ void input_poll(Input* state, void* backend_ctx)
         [KEY_LEFT_SHIFT] = GLFW_KEY_LEFT_SHIFT,
         [KEY_LEFT_CONTROL] = GLFW_KEY_LEFT_CONTROL,
         [KEY_TAB] = GLFW_KEY_TAB,
+        [KEY_G] = GLFW_KEY_G,
     };
 
     GLFWwindow* window = (GLFWwindow*)backend_ctx;
