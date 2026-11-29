@@ -2,11 +2,11 @@
 
 #include "app.h"
 
-extern unsigned char src_shaders_shader_vert_spv[];
-extern unsigned int src_shaders_shader_vert_spv_len;
-extern unsigned char src_shaders_shader_frag_spv[];
-extern unsigned int src_shaders_shader_frag_spv_len;
-
-VkPipelineShaderStageCreateInfo load_shader_module(const App* app,
-                                                   const unsigned char* data, size_t size,
+VkPipelineShaderStageCreateInfo load_shader_module(const App* app, const char* filename,
                                                    VkShaderStageFlagBits stage);
+
+#define create_vert_frag(app, SHADER)                                                    \
+    {                                                                                    \
+        load_shader_module(app, #SHADER ".vert", VK_SHADER_STAGE_VERTEX_BIT),            \
+        load_shader_module(app, #SHADER ".frag", VK_SHADER_STAGE_FRAGMENT_BIT),          \
+    };

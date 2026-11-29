@@ -18,3 +18,5 @@
 
 .direnv/
 maps/
+
+**.tracy

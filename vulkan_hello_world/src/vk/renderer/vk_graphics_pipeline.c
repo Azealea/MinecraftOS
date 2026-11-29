@@ -6,13 +6,7 @@
 
 void create_graphics_pipeline(App* app)
 {
-    VkPipelineShaderStageCreateInfo shaderStages[] = {
-        load_shader_module(app, src_shaders_shader_vert_spv,
-                           src_shaders_shader_vert_spv_len, VK_SHADER_STAGE_VERTEX_BIT),
-
-        load_shader_module(app, src_shaders_shader_frag_spv,
-                           src_shaders_shader_frag_spv_len, VK_SHADER_STAGE_FRAGMENT_BIT),
-    };
+    VkPipelineShaderStageCreateInfo shaderStages[] = create_vert_frag(app, block);
 
     VkViewport viewports[] = {{
         .width = (float)app->renderer.swapchain.extent.width,

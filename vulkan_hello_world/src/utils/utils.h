@@ -60,3 +60,5 @@ VEC3_DECLARE(u64);
 #define COUNTOF(arr) sizeof((arr)) / sizeof(*(arr))
 
 uint32_t clamp(uint32_t value, uint32_t min, uint32_t max);
+
+char* read_file(const char* path, size_t* size);
