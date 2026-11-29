@@ -1,8 +1,9 @@
 CC := ccache gcc
 
 SRC_DIR := src
+BUILD_DIR := build
 SRC := $(shell find $(SRC_DIR) -type f -name '*.c')
-OBJ := $(SRC:.c=.o)
+OBJ := $(SRC:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
 DEP := $(OBJ:.o=.d)
 
 PKG = glfw3 vulkan shaderc
@@ -28,12 +29,16 @@ all: $(TARGET)
 $(TARGET): $(OBJ)
 	$(CC) -o $@ $^ $(LDFLAGS)
 
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(@D)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
+
 debug: CFLAGS += -g -fsanitize=address,undefined
 debug: LDFLAGS += -fsanitize=address,undefined
 debug: $(TARGET)
 
 clean:
-	rm -f $(OBJ) $(DEP) $(TARGET)
+	rm -rf $(BUILD_DIR) $(TARGET)
 
 fix:
 	find src/ \( -name "*.h" -o -name "*.c" \) -exec clang-format -i {} \+
