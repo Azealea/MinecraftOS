@@ -1,4 +1,4 @@
-// auto-generated from ../../../../assets/block_textures the 2026-11-09
+// auto-generated from assets/block_textures/ the 2026-11-29
 #pragma once
 
 enum BaseTexture

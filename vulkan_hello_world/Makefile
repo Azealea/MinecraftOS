@@ -14,7 +14,10 @@ WARN = -Wall -Wextra -Wpedantic -Werror
 
 LOG_LEVEL ?= 0
 
-CPPFLAGS := -I$(SRC_DIR) -Ilibraries -DLOG_LEVEL=$(LOG_LEVEL) -DSHADER_DIR=\"$(CURDIR)/$(SRC_DIR)/shaders\"
+ASSET_DIR := $(CURDIR)/assets
+SHADER_DIR := $(CURDIR)/$(SRC_DIR)/shaders
+
+CPPFLAGS := -I$(SRC_DIR) -Ilibraries -DLOG_LEVEL=$(LOG_LEVEL) -DASSET_DIR=\"$(ASSET_DIR)\" -DSHADER_DIR=\"$(SHADER_DIR)\"
 CFLAGS := $(CSTD) $(WARN) $(PKG_CFLAGS) -MMD -MP
 LDFLAGS := -lm $(PKG_LDFLAGS)
 
