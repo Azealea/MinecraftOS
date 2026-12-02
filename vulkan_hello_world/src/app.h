@@ -4,7 +4,7 @@
 #define GLFW_INCLUDE_VULKAN
 #include <GLFW/glfw3.h>
 
-#include "argv_option.h"
+#include "utils/argv_option.h"
 #include "utils/utils.h"
 #include "vk/vk_renderer.h"
 #include "voxel/mesh/mesher.h"
